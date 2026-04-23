@@ -1,0 +1,85 @@
+---
+- # ====== Role: Administrator =================================
+  id: 41058780400862252438
+  identification: 
+    name: Administrator
+
+  advanced: 
+    static-id: ADMINISTRATOR
+
+  description: 
+    description: Role assigned to application administrators.
+
+  subscription: 
+    version-number: 15623501220465
+
+- # ====== Role: Contributor ===================================
+  id: 41058780601932252438
+  identification: 
+    name: Contributor
+
+  advanced: 
+    static-id: CONTRIBUTOR
+
+  description: 
+    description: Role assigned to application contributors.
+
+  subscription: 
+    version-number: 15623501220496
+
+- # ====== Role: Reader ========================================
+  id: 41058780711813252438
+  identification: 
+    name: Reader
+
+  advanced: 
+    static-id: READER
+
+  description: 
+    description: Role assigned to application readers.
+
+  subscription: 
+    version-number: 15623501220503
+
+- # ====== Role: caissier ======================================
+  id: 80461391722825747555
+  identification: 
+    name: caissier
+
+  advanced: 
+    static-id: CAISSIER
+
+  description: 
+    description: le role qui consiste à effectuer les paiements des élèves
+
+  subscription: 
+    version-number: 15650442429794
+
+- # ====== Role: caissiere =====================================
+  id: 80461991604915755591
+  identification: 
+    name: caissiere
+
+  advanced: 
+    static-id: CAISSIERE
+
+  description: 
+    description: le rôle qui consiste à effectuer les différents paiements des élèves
+
+  subscription: 
+    version-number: 15650448076041
+
+- # ====== Role: Prefet ========================================
+  id: 80462265634181448226
+  identification: 
+    name: Prefet
+
+  advanced: 
+    static-id: PREFET
+
+  description: 
+    description: il consiste à effectuer tous les rôles
+
+  subscription: 
+    version-number: 15650444183922
+

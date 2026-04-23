@@ -1,0 +1,133 @@
+---
+- # ====== Breadcrumb: Breadcrumb ==============================
+  id: 41058773602676252422
+  identification: 
+    name: Breadcrumb
+
+  entries: 
+  - # ====== Entry: Home =========================================
+    id: 41058773811402252423
+    identification: 
+      name: Home
+      page-number: 1
+
+    execution: 
+      sequence: 10
+
+    link: 
+      target: 
+        url: 'f?p=&APP_ID.:1:&APP_SESSION.::&DEBUG.:::'
+        page: 1 # SCOOLApp
+
+  - # ====== Entry: Administration ===============================
+    id: 41059193287525253718
+    identification: 
+      name: Administration
+      page-number: 10000
+
+    execution: 
+      sequence: 10
+
+    link: 
+      target: 
+        url: 'f?p=&APP_ID.:10000:&APP_SESSION.::&DEBUG.:::'
+        page: 10000 # Administration
+
+  - # ====== Entry: ANNEE ========================================
+    id: 41060410502809285322
+    identification: 
+      name: ANNEE
+      page-number: 2
+
+    execution: 
+      sequence: 10
+
+    link: 
+      target: 
+        url: 'f?p=&APP_ID.:2:&APP_SESSION.::&DEBUG.:::'
+        page: 2 # ANNEE
+
+  - # ====== Entry: OPTIONS ======================================
+    id: 41069084139684629421
+    identification: 
+      name: OPTIONS
+      page-number: 16
+
+    execution: 
+      sequence: 10
+
+    link: 
+      target: 
+        url: 'f?p=&APP_ID.:16:&APP_SESSION.::&DEBUG.:::'
+        page: 16 # OPTIONS
+
+  - # ====== Entry: CLASSES ======================================
+    id: 41072840138722005963
+    identification: 
+      name: CLASSES
+      page-number: 19
+
+    execution: 
+      sequence: 10
+
+    link: 
+      target: 
+        url: 'f?p=&APP_ID.:19:&APP_SESSION.::&DEBUG.:::'
+        page: 19 # CLASSES
+
+  - # ====== Entry: SECTIONS =====================================
+    id: 41491737127141167198
+    identification: 
+      name: SECTIONS
+      page-number: 5
+
+    execution: 
+      sequence: 10
+
+    link: 
+      target: 
+        url: 'f?p=&APP_ID.:5:&APP_SESSION.::&DEBUG.:::'
+        page: 5 # SECTIONS
+
+  - # ====== Entry: INSCRIPTION ==================================
+    id: 65127485137114439398
+    identification: 
+      name: INSCRIPTION
+      page-number: 12
+
+    execution: 
+      sequence: 10
+
+    link: 
+      target: 
+        url: 'f?p=&APP_ID.:12:&APP_SESSION.::&DEBUG.:::'
+        page: 12 # INSCRIPTION
+
+  - # ====== Entry: Statistique de paiement ======================
+    id: 76708185318329695706
+    identification: 
+      name: Statistique de paiement
+      page-number: 10
+
+    execution: 
+      sequence: 10
+
+    link: 
+      target: 
+        url: 'f?p=&APP_ID.:10:&APP_SESSION.::&DEBUG.:::'
+        page: 10 # Statistique de paiement
+
+  - # ====== Entry: FRAIS ========================================
+    id: 79284135027184869314
+    identification: 
+      name: FRAIS
+      page-number: 3
+
+    execution: 
+      sequence: 10
+
+    link: 
+      target: 
+        url: 'f?p=&APP_ID.:3:&APP_SESSION.::&DEBUG.:::'
+        page: 3 # FRAIS
+

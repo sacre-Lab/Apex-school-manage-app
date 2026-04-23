@@ -1,0 +1,248 @@
+---
+# ====== Page: apercu recu ===================================
+id: 8
+identification: 
+  name: apercu recu
+  alias: APERCU-RECU
+  title: apercu recu
+
+appearance: 
+  page-mode: Modal Dialog
+  dialog-template: Theme Default
+  template-options: 
+  - '#DEFAULT#'
+
+dialog: 
+  chained: true
+  resizable: true
+
+navigation-menu: 
+  override-user-interface-level: false
+
+navigation: 
+  cursor-focus: Do not focus cursor
+  warn-on-unsaved-changes: true
+
+security: 
+  authentication: Page Requires Authentication
+  deep-linking: Application Default
+  page-access-protection: Arguments Must Have Checksum
+  form-auto-complete: Off
+  browser-cache: Application Default
+
+session-management: 
+  rejoin-sessions: Application Default
+
+advanced: 
+  enable-duplicate-page-submissions: Yes - Enable page to be re-posted
+  reload-on-submit: Only for Success
+
+server-cache: 
+  caching: Disabled
+
+regions: 
+- # ====== Region: DB RECING ===================================
+  id: 42052537327730536648
+  identification: 
+    name: DB RECING
+    type: PL/SQL Dynamic Content [Legacy]
+
+  source: 
+    pl/sql-code: |
+      declare
+          SECTION NUMBER;
+          NOM_ETUDIANT VARCHAR2(30);
+          POST_NOM VARCHAR2(30);
+          CLASSE_ID NUMBER;
+          DATE_RECU VARCHAR2(30);
+          MOIS VARCHAR2(30);
+          TRANCHE VARCHAR2(30);
+          MONTANT NUMBER;
+          TYPE_FRAIS NUMBER; 
+      begin
+          htp.p('
+           <style>
+              body {
+                  font-family: Arial, sans-serif;
+                  margin: 20px;
+                  padding: 20px;
+                  max-width: 800px;
+                  margin: auto;
+                  backgroung-color: #FFFFFF; 
+              }
+      
+              .invoice-header {
+                  text-align: center;
+                  margin-bottom: 30px;
+              }
+      
+              .invoice-details {
+                  margin-bottom: 20px;
+              }
+      
+              .total {
+                  text-align: right;
+                  font-weight: bold;
+              }
+      
+              .print-button {
+                  background-color: #007BFF;
+                  color: white;
+                  border: none;
+                  padding: 10px 20px;
+                  cursor: pointer;
+                  font-size: 16px;
+                  margin-top: 20px;
+              }
+      
+              .button-container {
+                  text-align: center;
+                  margin-top: 20px;
+              }
+      
+              @media print {
+                  .print-button {
+                      display: none;
+                  }
+              }
+              
+          </style>');
+      
+          select SECTION_ID into SECTION from CH_ELEVES where SECTION_ID = :P8_IDREC;
+          select NOM into NOM_ETUDIANT from CH_ELEVES where id = :P8_IDREC;
+          select POST_NOM into POST_NOM from CH_ELEVES where id = :P8_IDREC;
+          select CLASSE_ID into CLASSE_ID from CH_ELEVES where id = :P8_IDREC;
+          
+          htp.p('
+              <div class="button-container">
+                  <button class="print-button" onclick="printRecu()">Imprimer le reçu</button>
+              </div>
+              <script>
+                  function printRecu() {
+                      window.print();
+                  }
+              </script>
+          ');
+      
+      
+          for x in (select ELEVE_ID, CLASSE_ID from CH_PAIEMENT where RECU_HEADER_ID = :P8_IDREC)
+                  loop
+                      select NOM INTO NOM_ETUDIANT FROM CH_ELEVES WHERE ID = X.ELEVE_ID;
+                      select POST_NOM INTO POST_NOM FROM CH_ELEVES WHERE ID = X.ELEVE_ID;
+                    
+      
+      
+          htp.p('
+              <div class="invoice-header">
+                  <h1>Reçu Scolaire</h1>
+                  <p>IT SALAMA</p>
+                  <p>Adresse : 05, Av Femme Katangaise</p>
+                  <p>Téléphone : 089 23 45 67 89</p>
+              </div>
+      
+              <div class="invoice-details">
+                  <h3>Reçu de :</h3>
+                  <p>Nom : ' || htf.escape_sc(nom_etudiant) || '</p>
+                  <p>Post Nom : ' || htf.escape_sc(post_nom) || '</p>
+                  <p>Classe : ' || htf.escape_sc(classe_id) || '</p>
+                  <h3>Date :</h3>
+                  <p>' || htf.escape_sc(date_recu) || '</p>
+                  <p>Montant : ' || htf.escape_sc(Montant) || ' $ </p>
+                  <p>Type de frais : ' || htf.escape_sc(type_frais) || '  </p>
+              </div>
+      
+                  <table style="width: 100%; border-collapse: collapse;">
+              <tr>
+                  <th style="border: 1px solid #000;">Facturation</th>
+                  <th style="border: 1px solid #000;">Montant</th>
+              </tr>
+              <tr>
+                  <td style="border: 1px solid #000;">FRAIS</td>
+                  <td style="border: 1px solid #000;"> '|| htf.escape_sc(type_frais) || '</td>
+              </tr>
+              <tr class="total">
+                  <td style="border: 1px solid #000;">MONTANT</td>
+                  <td style="border: 1px solid #000;">' || htf.escape_sc(Montant) || ' $ </td>
+              </tr>
+          </table>
+            
+          ');
+          end loop;
+      
+      end;
+
+  layout: 
+    sequence: 10
+    parent-region: No Parent
+    slot: BODY
+    start-new-layout: false
+    start-new-row: true
+    column: Automatic
+    new-column: true
+    column-span: Automatic
+
+  appearance: 
+    template: Standard
+    template-options: 
+    - '#DEFAULT#'
+    - t-Region--scrollBody
+    render-components: Above Content
+
+  accessibility: 
+    use-landmark: true
+    landmark-type: Template Default
+
+  advanced: 
+    region-display-selector: false
+    exclude-title-from-translation: false
+
+  server-cache: 
+    caching: Disabled
+
+  customization: 
+    customizable: Not Customizable By End Users
+
+page-items: 
+- # ====== Page Item: P8_IDREC =================================
+  id: 42052537571428536650
+  identification: 
+    name: P8_IDREC
+    type: Hidden
+
+  settings: 
+    value-protected: true
+
+  layout: 
+    sequence: 10
+    region: DB RECING # 42052537327730536648
+    slot: BODY
+
+  advanced: 
+    warn-on-unsaved-changes: Page Default
+
+  source: 
+    type: Null
+    used: Only when current value in session state is null
+
+  session-state: 
+    data-type: VARCHAR2
+    storage: Per Session (Persistent)
+
+  security: 
+    session-state-protection: Unrestricted
+    store-value-encrypted-in-session-state: true
+    restricted-characters: All characters can be saved.
+
+dynamic-actions: 
+- # ====== Dynamic Action: Imprimer le recu ====================
+  id: 56843852520638000701
+  identification: 
+    name: Imprimer le recu
+
+  execution: 
+    sequence: 10
+    event-scope: Static
+
+  when: 
+    event: Page Load
+

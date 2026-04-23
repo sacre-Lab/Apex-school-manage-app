@@ -1,0 +1,441 @@
+---
+- # ====== List of Values: DESKTOP THEME STYLES ================
+  id: 41058804046294252475
+  identification: 
+    name: DESKTOP THEME STYLES
+
+  subscription: 
+    version-number: 15623501221588
+
+  source: 
+    location: Local Database
+    type: SQL Query
+    sql-query: |
+      select s.name d,
+             s.theme_style_id r
+        from apex_application_theme_styles s,
+             apex_application_themes t
+       where s.application_id = :app_id
+         and t.application_id = s.application_id
+         and t.theme_number   = s.theme_number
+         and t.is_current     = 'Yes'
+       order by 1
+
+  column-mapping: 
+    return: R
+    display: D
+    default-sort: Use Order By from Query
+
+- # ====== List of Values: USER_THEME_PREFERENCE ===============
+  id: 41058804873223252479
+  identification: 
+    name: USER_THEME_PREFERENCE
+
+  subscription: 
+    version-number: 15623501221637
+
+  source: 
+    location: Static Values
+
+  entries: 
+  - # ====== Entry: Allow End Users to choose Theme Style ========
+    id: 41058805187910252479
+    entry: 
+      sequence: 1
+      display: Allow End Users to choose Theme Style
+      return: Yes
+
+- # ====== List of Values: TIMEFRAME (4 WEEKS) =================
+  id: 41059039467570253188
+  identification: 
+    name: TIMEFRAME (4 WEEKS)
+
+  subscription: 
+    version-number: 15623501269355
+
+  source: 
+    location: Local Database
+    type: SQL Query
+    sql-query: |
+      select disp,
+             val as seconds
+        from table( apex_util.get_timeframe_lov_data )
+       order by insert_order
+
+  column-mapping: 
+    return: SECONDS
+    display: DISP
+    default-sort: Use Order By from Query
+
+- # ====== List of Values: VIEW_AS_REPORT_CHART ================
+  id: 41059088308681253252
+  identification: 
+    name: VIEW_AS_REPORT_CHART
+
+  subscription: 
+    version-number: 15623501270582
+
+  source: 
+    location: Static Values
+
+  entries: 
+  - # ====== Entry: Add Report Page ==============================
+    id: 41059088633936253252
+    entry: 
+      sequence: 1
+      display: Add Report Page
+      return: REPORT
+
+    globalization: 
+      template: <span class="fa fa-table" aria-hidden="true"></span><span class="u-VisuallyHidden">#DISPLAY_VALUE#</span>
+
+  - # ====== Entry: Add Chart Page ===============================
+    id: 41059089158638253252
+    entry: 
+      sequence: 2
+      display: Add Chart Page
+      return: CHART
+
+    globalization: 
+      template: <span class="fa fa-pie-chart" aria-hidden="true"></span><span class="u-VisuallyHidden">#DISPLAY_VALUE#</span>
+
+- # ====== List of Values: ACCESS_ROLES ========================
+  id: 41059122644924253289
+  identification: 
+    name: ACCESS_ROLES
+
+  subscription: 
+    version-number: 15623501272137
+
+  source: 
+    location: Local Database
+    type: SQL Query
+    sql-query: |
+      select role_name d, role_id r
+      from APEX_APPL_ACL_ROLES where application_id = :APP_ID 
+      order by 1
+
+  column-mapping: 
+    return: R
+    display: D
+    default-sort: Use Order By from Query
+
+- # ====== List of Values: EMAIL_USERNAME_FORMAT ===============
+  id: 41059130107929253299
+  identification: 
+    name: EMAIL_USERNAME_FORMAT
+
+  subscription: 
+    version-number: 15623501272502
+
+  source: 
+    location: Static Values
+
+  entries: 
+  - # ====== Entry: Email Addresses ==============================
+    id: 41059130482468253299
+    entry: 
+      sequence: 1
+      display: Email Addresses
+      return: EMAIL
+
+- # ====== List of Values: FEEDBACK_RATING =====================
+  id: 41059154123767253677
+  identification: 
+    name: FEEDBACK_RATING
+
+  subscription: 
+    version-number: 15623501283504
+
+  source: 
+    location: Static Values
+
+  entries: 
+  - # ====== Entry: Positive =====================================
+    id: 41059154410709253677
+    entry: 
+      sequence: 1
+      display: Positive
+      return: 3
+
+    globalization: 
+      template: <span title="#DISPLAY_VALUE#" aria-label="#DISPLAY_VALUE#"><span class="fa fa-smile-o fa-2x feedback-positive" aria-hidden="true" ></span></span>
+
+  - # ====== Entry: Neutral ======================================
+    id: 41059154830643253677
+    entry: 
+      sequence: 2
+      display: Neutral
+      return: 2
+
+    globalization: 
+      template: <span title="#DISPLAY_VALUE#" aria-label="#DISPLAY_VALUE#"><span class="fa fa-emoji-neutral fa-2x feedback-neutral" aria-hidden="true" ></span></span>
+
+  - # ====== Entry: Negative =====================================
+    id: 41059155287065253677
+    entry: 
+      sequence: 3
+      display: Negative
+      return: 1
+
+    globalization: 
+      template: <span title="#DISPLAY_VALUE#" aria-label="#DISPLAY_VALUE#"><span class="fa fa-frown-o fa-2x feedback-negative" aria-hidden="true" ></span></span>
+
+- # ====== List of Values: FEEDBACK_STATUS =====================
+  id: 41059166634833253687
+  identification: 
+    name: FEEDBACK_STATUS
+
+  subscription: 
+    version-number: 15623501283700
+
+  source: 
+    location: Static Values
+
+  entries: 
+  - # ====== Entry: No Action ====================================
+    id: 41059166945975253687
+    entry: 
+      sequence: 1
+      display: No Action
+      return: 0
+
+  - # ====== Entry: Acknowledged =================================
+    id: 41059167380958253687
+    entry: 
+      sequence: 2
+      display: Acknowledged
+      return: 1
+
+  - # ====== Entry: Open =========================================
+    id: 41059167705841253687
+    entry: 
+      sequence: 3
+      display: Open
+      return: 3
+
+  - # ====== Entry: Closed =======================================
+    id: 41059168107041253688
+    entry: 
+      sequence: 4
+      display: Closed
+      return: 4
+
+- # ====== List of Values: CH_ANNEE.LIBELLE ====================
+  id: 41063639543038659015
+  identification: 
+    name: CH_ANNEE.LIBELLE
+
+  subscription: 
+    version-number: 15623503167798
+
+  source: 
+    location: Local Database
+    type: Table / View
+    table-owner: Parsing Schema
+    table-name: CH_ANNEE
+
+  column-mapping: 
+    return: ID
+    display: LIBELLE
+    default-sort: LIBELLE
+    sort-direction: Ascending (Nulls Last)
+
+- # ====== List of Values: CH_SECTION ==========================
+  id: 41063677626600659599
+  identification: 
+    name: CH_SECTION
+
+  subscription: 
+    version-number: 15649657265576
+
+  source: 
+    location: Local Database
+    type: Table / View
+    table-owner: Parsing Schema
+    table-name: CH_SECTION
+
+  column-mapping: 
+    return: ID
+    display: SECTION_NOM
+    default-sort: Use Order By from Query
+
+- # ====== List of Values: OPTION ==============================
+  id: 41291669933887186226
+  identification: 
+    name: OPTION
+
+  subscription: 
+    version-number: 15623614345888
+
+  source: 
+    location: Local Database
+    type: Table / View
+    table-owner: Parsing Schema
+    table-name: CH_OPTIONS
+
+  column-mapping: 
+    return: ID
+    display: OPTION_NOM
+    default-sort: OPTION_NOM
+    sort-direction: Ascending (Nulls Last)
+
+- # ====== List of Values: CLASSE ==============================
+  id: 41293904297839229732
+  identification: 
+    name: CLASSE
+
+  subscription: 
+    version-number: 15649657393886
+
+  source: 
+    location: Local Database
+    type: Table / View
+    table-owner: Parsing Schema
+    table-name: CH_CLASSE
+
+  column-mapping: 
+    return: ID
+    display: CLASSE_NOM
+    default-sort: Use Order By from Query
+
+- # ====== List of Values: ELEVES ==============================
+  id: 41312711764429511777
+  identification: 
+    name: ELEVES
+
+  subscription: 
+    version-number: 15623620240409
+
+  source: 
+    location: Local Database
+    type: Table / View
+    table-owner: Parsing Schema
+    table-name: CH_ELEVES
+
+  column-mapping: 
+    return: ID
+    display: ID
+    default-sort: ID
+    sort-direction: Ascending (Nulls Last)
+
+- # ====== List of Values: CH_FRAIS.TYPE_DE_FRAIS ==============
+  id: 41510436022278535651
+  identification: 
+    name: CH_FRAIS.TYPE_DE_FRAIS
+
+  subscription: 
+    version-number: 15649653614537
+
+  source: 
+    location: Local Database
+    type: Table / View
+    table-owner: Parsing Schema
+    table-name: CH_FRAIS
+
+  column-mapping: 
+    return: ID
+    display: TYPE_DE_FRAIS
+    default-sort: TYPE_DE_FRAIS
+    sort-direction: Ascending (Nulls Last)
+
+- # ====== List of Values: MOIS ================================
+  id: 41841418186349999751
+  identification: 
+    name: MOIS
+
+  subscription: 
+    version-number: 15650069733700
+
+  source: 
+    location: Local Database
+    type: Table / View
+    table-owner: Parsing Schema
+    table-name: CH_MOIS_TRANCHE
+
+  column-mapping: 
+    return: ID
+    display: MOIS
+    default-sort: MOIS
+    sort-direction: Ascending (Nulls Last)
+
+- # ====== List of Values: FRAIS DE L'ETAT =====================
+  id: 41842010531667285159
+  identification: 
+    name: FRAIS DE L'ETAT
+
+  subscription: 
+    version-number: 15628589813335
+
+  source: 
+    location: Local Database
+    type: Table / View
+    table-owner: Parsing Schema
+    table-name: CH_MOIS_TRANCHE
+
+  column-mapping: 
+    return: TRANCHE
+    display: TRANCHE
+    default-sort: TRANCHE
+    sort-direction: Ascending (Nulls Last)
+
+- # ====== List of Values: MONTANTS ============================
+  id: 52245426846225819668
+  identification: 
+    name: MONTANTS
+
+  subscription: 
+    version-number: 15629285998106
+
+  source: 
+    location: Local Database
+    type: Table / View
+    table-owner: Parsing Schema
+    table-name: CH_AJOUT_FRAIS
+
+  column-mapping: 
+    return: MONTANT
+    display: MONTANT
+    default-sort: MONTANT
+    sort-direction: Ascending (Nulls Last)
+
+- # ====== List of Values: CH_PAIEMENT.MOIS ====================
+  id: 65115561623954110261
+  identification: 
+    name: CH_PAIEMENT.MOIS
+
+  subscription: 
+    version-number: 15639669888966
+
+  source: 
+    location: Local Database
+    type: Table / View
+    table-owner: Parsing Schema
+    table-name: CH_PAIEMENT
+
+  column-mapping: 
+    return: ID
+    display: MOIS
+    default-sort: MOIS
+    sort-direction: Ascending (Nulls Last)
+
+- # ====== List of Values: CH_AJOUT_FRAIS.MOIS =================
+  id: 65115563133914110263
+  identification: 
+    name: CH_AJOUT_FRAIS.MOIS
+
+  subscription: 
+    version-number: 15639669888979
+
+  source: 
+    location: Local Database
+    type: Table / View
+    table-owner: Parsing Schema
+    table-name: CH_AJOUT_FRAIS
+
+  column-mapping: 
+    return: ID
+    display: MOIS
+    default-sort: MOIS
+    sort-direction: Ascending (Nulls Last)
+

@@ -1,0 +1,306 @@
+---
+# ====== Application: schOOlApp ==============================
+identification: 
+  name: schOOlApp
+  alias: SCHOOLAPP
+  version: Release 1.0
+
+row-search: 
+  tokenize: true
+  text-query-function: None
+
+availability: 
+  status: Available with Developer Toolbar
+  build-status: Run and Build Application
+
+error-handling: 
+  default-display-location: Inline with Field and in Notification
+
+report-printing: 
+  type: Use Instance Settings
+
+advanced: 
+  friendly-urls: true
+  allow-feedback: true
+  logging: true
+  debugging: true
+  compatibility-mode: 24.2
+  accessible-read-only-items: true
+  pass-ecid: Y
+
+authentication: 
+  public-user: APEX_PUBLIC_USER
+  authentication-scheme: Oracle APEX Accounts # 41058773384620252422
+
+authorization: 
+  authorization-scheme: Reader Rights # 41058780962985252438
+  run-on-public-pages: false
+  run-on-background-job: true
+  source-for-role-or-group-schemes: Access Control User Role Assignments
+
+session-management: 
+  rejoin-sessions: Disabled
+
+session-state-protection: 
+  enabled: true
+
+security: 
+  deep-linking: Disabled
+  browser-cache: Disabled
+  embed-in-frames: Deny
+  referrer-policy: strict-origin
+  html-escaping-mode: Extended
+  runtime-api-usage: 
+  - Modify This Application
+
+database-session: 
+  parsing-schema: WKSP_RELAINS
+
+globalization: 
+  primary-language: English (en)
+  document-direction: Language Default
+  language-derived-from: Application Primary Language
+  automatic-time-zone: false
+  automatic-csv-encoding: true
+
+application-format-masks: 
+  date: DS
+  timestamp: DS
+  timestamp-time-zone: DS
+
+character-value-comparison: 
+  behavior: Database session NLS setting (default)
+
+logo: 
+  type: Text
+  text: SCOOLApp
+
+progressive-web-app: 
+  enable: true
+  installable: true
+  display: Standalone
+  screen-orientation: Any
+  ios-status-bar-style: Default
+  enable-push-notifications: true
+  pwa-push-notifications-credentials: App 283999 Push Notifications Credentials # 41059231563574254442
+
+navigation: 
+  home-url: 
+    url: 'f?p=&APP_ID.:1:&APP_SESSION.::&DEBUG.:::'
+    page: 1 # SCOOLApp
+
+  login-url: 
+    url: 'f?p=&APP_ID.:LOGIN:&APP_SESSION.::&DEBUG.:::'
+    page: LOGIN
+
+navigation-menu: 
+  list-template: Side Navigation Menu
+  template-options: 
+  - '#DEFAULT#'
+  - js-defaultCollapsed
+  - js-navCollapsed--hidden
+  - t-TreeNav--styleA
+  list-position: Side
+  list: Navigation Menu # 41058774122236252423
+
+navigation-bar: 
+  implementation: List
+  list: Navigation Bar # 41058775395133252426
+  list-template: Navigation Bar
+  template-options: 
+  - '#DEFAULT#'
+
+javascript: 
+  include-jquery-migrate: false
+
+attributes: 
+  theme: Universal Theme # 42
+  global-page: 0
+  enable-end-users-to-choose-theme-style: false
+  add-"built-with-apex"-to-footer: false
+  auto-dismiss-success-messages: false
+
+subscription: 
+  version-number: 15652411222624
+
+substitutions: 
+- # ====== Substitution: APP_NAME ==============================
+  id: 1
+  identification: 
+    name: APP_NAME
+
+  value: 
+    static-value: SCOOLApp
+
+component-settings: 
+- # ====== Component Setting: NATIVE_OPEN_AI_ASSISTANT =========
+  id: 41058768812740252418
+  identification: 
+    name: NATIVE_OPEN_AI_ASSISTANT
+    type: Dynamic Action
+
+  subscription: 
+    version-number: 15623501219437
+
+- # ====== Component Setting: NATIVE_COLOR_PICKER ==============
+  id: 41058769170972252419
+  identification: 
+    name: NATIVE_COLOR_PICKER
+    type: Item
+
+  subscription: 
+    version-number: 15623501219481
+
+- # ====== Component Setting: NATIVE_DATE_PICKER_APEX ==========
+  id: 41058769436556252419
+  identification: 
+    name: NATIVE_DATE_PICKER_APEX
+    type: Item
+
+  subscription: 
+    version-number: 15623501219487
+
+- # ====== Component Setting: NATIVE_GEOCODED_ADDRESS ==========
+  id: 41058769710127252419
+  identification: 
+    name: NATIVE_GEOCODED_ADDRESS
+    type: Item
+
+  subscription: 
+    version-number: 15623501219495
+
+- # ====== Component Setting: NATIVE_SELECT_MANY ===============
+  id: 41058770060580252420
+  identification: 
+    name: NATIVE_SELECT_MANY
+    type: Item
+
+  subscription: 
+    version-number: 15623501219497
+
+- # ====== Component Setting: NATIVE_SINGLE_CHECKBOX ===========
+  id: 41058770306725252420
+  identification: 
+    name: NATIVE_SINGLE_CHECKBOX
+    type: Item
+
+  subscription: 
+    version-number: 15623501219505
+
+- # ====== Component Setting: NATIVE_STAR_RATING ===============
+  id: 41058770619749252420
+  identification: 
+    name: NATIVE_STAR_RATING
+    type: Item
+
+  subscription: 
+    version-number: 15623501219513
+
+- # ====== Component Setting: NATIVE_YES_NO ====================
+  id: 41058770969548252420
+  identification: 
+    name: NATIVE_YES_NO
+    type: Item
+
+  subscription: 
+    version-number: 15623501219515
+
+- # ====== Component Setting: NATIVE_GEOCODING =================
+  id: 41058771226056252420
+  identification: 
+    name: NATIVE_GEOCODING
+    type: Process
+
+  settings: 
+    attribute-1: RELAX_HOUSE_NUMBER
+
+  subscription: 
+    version-number: 15623501219518
+
+- # ====== Component Setting: NATIVE_DISPLAY_SELECTOR ==========
+  id: 41058771547569252421
+  identification: 
+    name: NATIVE_DISPLAY_SELECTOR
+    type: Region
+
+  subscription: 
+    version-number: 15623501219518
+
+- # ====== Component Setting: NATIVE_IR ========================
+  id: 41058771873478252421
+  identification: 
+    name: NATIVE_IR
+    type: Region
+
+  subscription: 
+    version-number: 15623501219522
+
+- # ====== Component Setting: NATIVE_MAP_REGION ================
+  id: 41058772131537252421
+  identification: 
+    name: NATIVE_MAP_REGION
+    type: Region
+
+  subscription: 
+    version-number: 15623501219528
+
+- # ====== Component Setting: NATIVE_ADFBC =====================
+  id: 41058772429752252421
+  identification: 
+    name: NATIVE_ADFBC
+    type: REST Data Source
+
+  subscription: 
+    version-number: 15623501219544
+
+- # ====== Component Setting: NATIVE_BOSS ======================
+  id: 41058772777236252422
+  identification: 
+    name: NATIVE_BOSS
+    type: REST Data Source
+
+  subscription: 
+    version-number: 15623501219549
+
+application-settings: 
+- # ====== Application Setting: FEEDBACK_ATTACHMENTS_YN ========
+  id: 41058781811442252440
+  identification: 
+    name: FEEDBACK_ATTACHMENTS_YN
+
+  value: 
+    value: Y
+    required: false
+
+  advanced: 
+    valid-values: Y, N
+    on-upgrade-keep-value: true
+
+  subscription: 
+    version-number: 15623501220592
+
+  configuration: 
+    build-option: 'Feature: Feedback' # 41058778110342252435
+
+- # ====== Application Setting: ACCESS_CONTROL_SCOPE ===========
+  id: 41058782157198252441
+  identification: 
+    name: ACCESS_CONTROL_SCOPE
+
+  value: 
+    value: ACL_ONLY
+    required: false
+
+  advanced: 
+    valid-values: ACL_ONLY, ALL_USERS
+    on-upgrade-keep-value: true
+
+  subscription: 
+    version-number: 15623501220625
+
+  configuration: 
+    build-option: 'Feature: Access Control' # 41058777921554252435
+
+  comments: 
+    comments: The default access level given to authenticated users who are not in the access control list
+
